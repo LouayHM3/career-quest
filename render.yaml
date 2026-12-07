@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: career-quest
+    runtime: node
+    plan: starter
+    region: frankfurt
+    numInstances: 1
+    autoDeployTrigger: "off"
+    buildCommand: npm ci --include=dev && npm run build -- --configLoader runner
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: career-quest-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22.x"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: "0.0.0.0"
+      - key: DATABASE_PATH
+        value: /var/data/career-quest.sqlite
+      - key: UPLOAD_PATH
+        value: /var/data/uploads
+      - key: ADMIN_PASSWORD
+        sync: false
